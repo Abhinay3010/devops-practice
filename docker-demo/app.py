@@ -1,1 +1,1 @@
-print("Hello Docker")
+print("Version 2")
