@@ -1,25 +1,11 @@
 #!/bin/bash
 
-echo "==========================="
-echo "Build Docker Image"
-echo "==========================="
+kubectl apply -f k8s/namespace.yaml
 
-docker build -t myapp:v1 ./docker-demo
+kubectl apply -f k8s/frontend-deployment.yaml
+kubectl apply -f k8s/frontend-service.yaml
 
-echo "==========================="
-echo "Delete Existing Deployment"
-echo "==========================="
+kubectl apply -f k8s/api-deployment.yaml
+kubectl apply -f k8s/api-service.yaml
 
-kubectl delete deployment python-app --ignore-not-found
-
-echo "==========================="
-echo "Deploy Application"
-echo "==========================="
-
-kubectl apply -f k8s/deployment.yaml
-
-echo "==========================="
-echo "Check Pods"
-echo "==========================="
-
-kubectl get pods
+kubectl apply -f k8s/ingress.yaml

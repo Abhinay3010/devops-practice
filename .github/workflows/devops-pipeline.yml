@@ -1,0 +1,50 @@
+name: DevOps Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+
+  build-and-validate:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Show Repository Structure
+        run: |
+          pwd
+          ls -R
+
+      - name: Build Frontend Docker Image
+        run: |
+          docker build -t frontend:v1 ./frontend
+
+      - name: Build API Docker Image
+        run: |
+          docker build -t api:v1 ./api
+
+      - name: Verify Kubernetes Files
+        run: |
+          test -f k8s/frontend-deployment.yaml
+          test -f k8s/api-deployment.yaml
+          test -f k8s/frontend-service.yaml
+          test -f k8s/api-service.yaml
+          test -f k8s/ingress.yaml
+          echo "Kubernetes manifests exist"
+
+      - name: Deployment Report
+        run: |
+          echo "================================="
+          echo "BUILD SUCCESSFUL"
+          echo "================================="
+          echo "Frontend Image Built"
+          echo "API Image Built"
+          echo "Kubernetes Files Verified"
+          echo "Pipeline Status : SUCCESS"
+          echo "================================="

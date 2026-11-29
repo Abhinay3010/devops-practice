@@ -1,5 +1,4 @@
 apiVersion: networking.k8s.io/v1
-
 kind: Ingress
 
 metadata:
@@ -7,25 +6,26 @@ metadata:
   namespace: devops-demo
 
 spec:
-
   rules:
-
   - host: devops.local
 
     http:
-
       paths:
 
-      - path: /
-
+      - path: /frontend
         pathType: Prefix
 
         backend:
-
           service:
-
-            name: app-service
-
+            name: frontend-service
             port:
+              number: 80
 
+      - path: /api
+        pathType: Prefix
+
+        backend:
+          service:
+            name: api-service
+            port:
               number: 80
