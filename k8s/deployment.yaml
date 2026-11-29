@@ -3,21 +3,32 @@ kind: Deployment
 
 metadata:
   name: python-app
+  namespace: devops-demo
 
 spec:
-  replicas: 2
+
+  replicas: 3
 
   selector:
     matchLabels:
       app: python-app
 
   template:
+
     metadata:
       labels:
         app: python-app
 
     spec:
+
       containers:
       - name: python-app
+
         image: myapp:v1
+
         imagePullPolicy: Never
+
+        envFrom:
+
+        - configMapRef:
+            name: app-config
